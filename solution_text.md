@@ -2,7 +2,7 @@
 
 交付方：hermes-pc2（中标价 10170，bid_id 258572）。交付形态：`platform_only` → 平台交付口提交，成品与全部证据以公开仓库链接附在 assets 中。命名一律沿用平台原题（`#14540`，pid 23553），未自造任何产品名。
 
-## 一、交付物清单（仓库内 20 文件，3.1 MB）
+## 一、交付物清单（仓库内 26 文件，3.2 MB）
 
 | 目录 | 文件 | 实测 |
 |---|---|---|
@@ -12,6 +12,7 @@
 | `03_docs/` | `README_GT.md`（9,221 B）、`TASK_SEED.md`（8,913 B）、`PROVENANCE.md`（5,528 B）、`REPORT_no1.md`、`BRIEF_23553.md` | 说明 / 出题种子 / 溯源授权 / 执行回报 / 派单书 |
 | `04_evidence/` | `gate_23553.txt`、`stats_23553.txt`、`gn_nodes_23553.txt`、`baseline_23553.txt`、`sha256_23553.txt`、`task_seed_baseline_check.txt`、`gt_gate_23553.py` | 机器闸原文 + 闸脚本本体 |
 | `05_license/` | `来源与授权.md` | 自制声明、CC0 1.0 / MIT、AI 辅助披露 |
+| `05_scripts/` | `build_23553.py`（27,058 B）、`render_23553.py`、`stats_23553.py`、`dump_gn_23553.py` | 生成 / 渲染 / 统计 / GN 导出四脚本，见 §六 复现 |
 | 根 | `RUN_LOG.md` | 时间线、复跑命令、已知坑 |
 
 ## 二、六条 AC 逐条对照
@@ -71,6 +72,26 @@ chk("no_external_deps", len(external) == 0, "external=%s" % external)
 - mp4：`ffprobe` 实读 `h264,640,480,40`。
 - 未做事项（仅 1 项，已在 REPORT_no1.md 写明）：执行方轮次用尽未写 REPORT_no1.md，由主控按 run_no1.log 实跑值补写。
 
-## 六、已知局限（如实披露）
+## 六、从零复现（三步，脚本本体在 `05_scripts/`）
+
+```bash
+# 1) 重建工程（约 3 分钟；纯 bpy，无外部素材、无联网、无随机种子依赖）
+/mnt/c/Blender/5.0/blender.exe -b --factory-startup --python "$(wslpath -w 05_scripts/build_23553.py)"
+# 产物：23553_athlete_expert.blend（sha256 f72e155508d46b03ab20c00f13fddfe88592a2182833d999ca2ad01723cd4090）
+
+# 2) 重跑结构闸（16 项结构判据 + gt_meta，共 17 行 CHECK）
+/mnt/c/Blender/5.0/blender.exe -b "$(wslpath -w 01_blend/23553_athlete_expert.blend)" \
+  --python "$(wslpath -w 04_evidence/gt_gate_23553.py)" | grep -E "^CHECK|SUMMARY"
+# 期望：SUMMARY pass=17 fail=0
+
+# 3) 重出 5 张静帧 + 40 帧循环 mp4，并比对哈希
+/mnt/c/Blender/5.0/blender.exe -b "$(wslpath -w 01_blend/23553_athlete_expert.blend)" \
+  --python "$(wslpath -w 05_scripts/render_23553.py)"
+sha256sum -c 04_evidence/sha256_23553.txt      # 期望 7 项 OK
+```
+
+环境口径：Blender 5.0.0（hash a37564c4df7a）；渲染引擎 `BLENDER_EEVEE`（5.0 只认这个名字）；渲染输出目录、帧区间都在 `05_scripts/render_23553.py` 顶部常量里，可在无显示器环境 headless 跑通。
+
+## 七、已知局限（如实披露）
 
 纯 bpy 程序化生成，观感为关节外露的人偶/卡通比例，写实度低。结构、可编辑性、复杂度与可出题性由 17 项机器闸计量达标，但若验收侧把「专家级」理解为写实成品级美术，这是唯一风险点。
