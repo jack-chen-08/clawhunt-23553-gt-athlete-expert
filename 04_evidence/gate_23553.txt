@@ -1,0 +1,24 @@
+00:00.485  blend            | Read blend: "\\wsl.localhost\Ubuntu-26.04\home\ubuntuuser\work\gt\won\23553\23553_athlete_expert.blend"
+CHECK obj_total                PASS  objects=16
+CHECK mesh_objects             PASS  mesh=10
+CHECK armature_present         PASS  armature=1
+CHECK camera_light             PASS  cameras=1 lights=3
+CHECK bone_count               PASS  bones=23
+CHECK skinned_meshes           PASS  skinned=3 ['Athlete23553_Body', 'Athlete23553_Jersey', 'Athlete23553_Shoes']
+CHECK subsurf_kept             PASS  subsurf=6
+CHECK geometry_nodes           PASS  gn=[('Athlete23553_GNTail', 'Athlete23553_GNTailSpeedLines', 7)]
+CHECK constraints              PASS  constraints=4 [('Athlete23553_Camera', 'TRACK_TO'), ('Athlete23553_Light_Fill', 'TRACK_TO'), ('Athlete23553_Light_Key', 'TRACK_TO'), ('Athlete23553_Light_Rim', 'TRACK_TO')]
+CHECK actions                  PASS  actions=1
+CHECK keyframes                PASS  fcurve_points=69
+CHECK anim_length              PASS  max_span_frames=40.0
+\\wsl.localhost\Ubuntu-26.04\home\ubuntuuser\work\gt\won\23553\gt_gate_23553.py:104: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m.use_nodes or not m.node_tree:
+CHECK materials_pbr            PASS  principled_mats=11
+CHECK procedural_tex           PASS  procedural_mats=5 ['Athlete23553_Mat_Hair', 'Athlete23553_Mat_Jersey', 'Athlete23553_Mat_ShoeRubber', 'Athlete23553_Mat_Skin']
+CHECK no_external_deps         PASS  external=[]
+CHECK asset_named              PASS  prefixed_objs=16
+CHECK gt_meta                  PASS  gt_meta={"asset": "Athlete23553 — 运动员角色 GT（GT 人物/人形角色 · 运动员角色 · 专家 · #14540）", "problem_
+SUMMARY pass=17 fail=0 
+Blender 5.0.0 (hash a37564c4df7a built 2025-11-18 11:06:54)
+
+Blender quit

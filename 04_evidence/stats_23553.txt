@@ -1,0 +1,37 @@
+BLENDER 5.0.0
+OBJECTS 16
+  Athlete23553_Armature        ARMATURE  bones=23 constraints=[]
+  Athlete23553_Body            MESH      verts=4194 polys=4314 vgroups=22 mats=['Athlete23553_Mat_Skin'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'SUBSURF_Body')]
+  Athlete23553_CamTarget       EMPTY     
+  Athlete23553_Camera          CAMERA    constraints=[('TRACK_TO', 'Track To')]
+  Athlete23553_Eyes            MESH      verts=256 polys=280 vgroups=1 mats=['Athlete23553_Mat_Eye'] mods=[('ARMATURE', 'Armature')]
+  Athlete23553_GNTail          MESH      verts=8 polys=6 vgroups=0 mats=['Athlete23553_Mat_Trail'] mods=[('NODES', 'GN_SpeedLines')]
+  Athlete23553_Hair            MESH      verts=708 polys=768 vgroups=2 mats=['Athlete23553_Mat_Hair'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'SUBSURF_Hair')]
+  Athlete23553_Head            MESH      verts=720 polys=784 vgroups=2 mats=['Athlete23553_Mat_Skin'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'SUBSURF_Head')]
+  Athlete23553_Jersey          MESH      verts=378 polys=350 vgroups=6 mats=['Athlete23553_Mat_Jersey'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'SUBSURF_Jersey')]
+  Athlete23553_Light_Fill      LIGHT     constraints=[('TRACK_TO', 'Track To')]
+  Athlete23553_Light_Key       LIGHT     constraints=[('TRACK_TO', 'Track To')]
+  Athlete23553_Light_Rim       LIGHT     constraints=[('TRACK_TO', 'Track To')]
+  Athlete23553_NumberBib       MESH      verts=2164 polys=1603 vgroups=3 mats=['Athlete23553_Mat_BibNumber', 'Athlete23553_Mat_Bib'] mods=[('ARMATURE', 'Armature')]
+  Athlete23553_Shoes           MESH      verts=262 polys=264 vgroups=6 mats=['Athlete23553_Mat_ShoeUpper', 'Athlete23553_Mat_ShoeRubber'] mods=[('MIRROR', 'MIRROR_Shoes'), ('ARMATURE', 'Armature'), ('SUBSURF', 'SUBSURF_Shoes')]
+  Athlete23553_Shorts          MESH      verts=730 polys=752 vgroups=4 mats=['Athlete23553_Mat_Shorts'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'SUBSURF_Shorts')]
+  Athlete23553_Stage           MESH      verts=8 polys=6 vgroups=0 mats=['Athlete23553_Mat_Stage'] mods=[]
+BONES 23: ['root', 'hips', 'spine_01', 'spine_02', 'spine_03', 'neck', 'head', 'clavicle.L', 'upperarm.L', 'forearm.L', 'hand.L', 'clavicle.R', 'upperarm.R', 'forearm.R', 'hand.R', 'thigh.L', 'shin.L', 'foot.L', 'toe.L', 'thigh.R', 'shin.R', 'foot.R', 'toe.R']
+ACTION RunCycle_23553 range=(1.0, 41.0) fcurves=69
+TIMELINE frame_start=1 frame_end=41 fps=24
+RENDER engine=BLENDER_EEVEE res=1920x1080 samples=64
+GEONODES [('Athlete23553_GNTail', 'GN_SpeedLines', 'Athlete23553_GNTailSpeedLines', 7, 5)]
+MATERIALS 11
+  Athlete23553_Mat_Bib           nodes=2 ['ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial']
+  Athlete23553_Mat_BibNumber     nodes=2 ['ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial']
+  Athlete23553_Mat_Eye           nodes=2 ['ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial']
+  Athlete23553_Mat_Hair          nodes=6 ['ShaderNodeBsdfPrincipled', 'ShaderNodeBump', 'ShaderNodeOutputMaterial', 'ShaderNodeTexCoord', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB']
+  Athlete23553_Mat_Jersey        nodes=6 ['ShaderNodeBsdfPrincipled', 'ShaderNodeBump', 'ShaderNodeOutputMaterial', 'ShaderNodeTexCoord', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB']
+  Athlete23553_Mat_ShoeRubber    nodes=4 ['ShaderNodeBsdfPrincipled', 'ShaderNodeBump', 'ShaderNodeOutputMaterial', 'ShaderNodeTexVoronoi']
+  Athlete23553_Mat_ShoeUpper     nodes=2 ['ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial']
+  Athlete23553_Mat_Shorts        nodes=2 ['ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial']
+  Athlete23553_Mat_Skin          nodes=6 ['ShaderNodeBsdfPrincipled', 'ShaderNodeBump', 'ShaderNodeOutputMaterial', 'ShaderNodeTexCoord', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB']
+  Athlete23553_Mat_Stage         nodes=6 ['ShaderNodeBsdfPrincipled', 'ShaderNodeBump', 'ShaderNodeOutputMaterial', 'ShaderNodeTexCoord', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB']
+  Athlete23553_Mat_Trail         nodes=2 ['ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial']
+IMAGES 0
+GT_META {"asset": "Athlete23553 — 运动员角色 GT（GT 人物/人形角色 · 运动员角色 · 专家 · #14540）", "problem_id": 23553, "author": "no1 (程野) / 荧光智能 — 为 陈辉 项目自制", "blender_version": "5.0.0", "version": "1.0", "structures": {"objects": 16, "meshes": 10, "armature": "Athlete23553_Armature", "bones": 23, "action": "RunCycle_23553", "action_frames": [1, 41], "fps": 24, "modifiers": ["SUBSURF x6 (未 Apply)", "MIRROR x1 (Shoes)", "NODES/GN x1 (GNTail)"], "constraints": "TRACK_TO x4 (Camera + 3 Lights)", "geometry_nodes": "Athlete23553_GNTailSpeedLines", "materials": 11, "has_simulation": false}, "license": "自制作品，随交付按 CC0 1.0 提供（见 PROVENANCE.md）；无第三方素材", "readme": "README_GT.md"}

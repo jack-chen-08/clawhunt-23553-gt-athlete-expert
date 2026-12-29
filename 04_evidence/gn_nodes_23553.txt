@@ -1,0 +1,78 @@
+OBJECT Athlete23553_Body  modifiers(stack):
+  [0] Armature  type=ARMATURE
+      object=Athlete23553_Armature use_vertex_groups=True
+  [1] SUBSURF_Body  type=SUBSURF
+      levels=2 render_levels=2
+OBJECT Athlete23553_Eyes  modifiers(stack):
+  [0] Armature  type=ARMATURE
+      object=Athlete23553_Armature use_vertex_groups=True
+OBJECT Athlete23553_GNTail  modifiers(stack):
+  [0] GN_SpeedLines  type=NODES
+      node_group=Athlete23553_GNTailSpeedLines nodes=7 links=5
+        NODE Group Input                      NodeGroupInput               loc=(-900,200)
+           out Geometry           linked=False
+           out                    linked=False
+        NODE Group Output                     NodeGroupOutput              loc=(620,200)
+        NODE Mesh Line                        GeometryNodeMeshLine         loc=(-700,120)
+           in  Count              = 14
+           in  Start Location     = (-0.4, 0.42, 0.72)
+           in  Offset             = (0.062, 0.075, 0.048)
+           out Mesh               linked=True
+        NODE Cube                             GeometryNodeMeshCube         loc=(-700,-180)
+           in  Size               = (0.016, 0.65, 0.016)
+           in  Vertices X         = 2
+           in  Vertices Y         = 2
+           in  Vertices Z         = 2
+           out Mesh               linked=True
+           out UV Map             linked=False
+        NODE Instance on Points               GeometryNodeInstanceOnPoints loc=(-380,120)
+           in  Selection          = True
+           in  Pick Instance      = False
+           in  Instance Index     = 0
+           in  Rotation           = (0.0, 0.0, 0.0)
+           in  Scale              = (1.0, 1.0, 1.0)
+           out Instances          linked=True
+        NODE Realize Instances                GeometryNodeRealizeInstances loc=(-120,120)
+           in  Selection          = True
+           in  Realize All        = True
+           in  Depth              = 0
+           out Geometry           linked=True
+        NODE Set Material                     GeometryNodeSetMaterial      loc=(180,120)
+           in  Selection          = True
+           in  Material           = <bpy_struct, Material("Athlete23553_Mat_Trail") at 0x000001E9FE0F4420>
+           out Geometry           linked=True
+        LINK Mesh Line.Mesh -> Instance on Points.Points
+        LINK Cube.Mesh -> Instance on Points.Instance
+        LINK Instance on Points.Instances -> Realize Instances.Geometry
+        LINK Realize Instances.Geometry -> Set Material.Geometry
+        LINK Set Material.Geometry -> Group Output.Geometry
+OBJECT Athlete23553_Hair  modifiers(stack):
+  [0] Armature  type=ARMATURE
+      object=Athlete23553_Armature use_vertex_groups=True
+  [1] SUBSURF_Hair  type=SUBSURF
+      levels=1 render_levels=1
+OBJECT Athlete23553_Head  modifiers(stack):
+  [0] Armature  type=ARMATURE
+      object=Athlete23553_Armature use_vertex_groups=True
+  [1] SUBSURF_Head  type=SUBSURF
+      levels=1 render_levels=1
+OBJECT Athlete23553_Jersey  modifiers(stack):
+  [0] Armature  type=ARMATURE
+      object=Athlete23553_Armature use_vertex_groups=True
+  [1] SUBSURF_Jersey  type=SUBSURF
+      levels=1 render_levels=1
+OBJECT Athlete23553_NumberBib  modifiers(stack):
+  [0] Armature  type=ARMATURE
+      object=Athlete23553_Armature use_vertex_groups=True
+OBJECT Athlete23553_Shoes  modifiers(stack):
+  [0] MIRROR_Shoes  type=MIRROR
+      mirror_object=Athlete23553_Armature use_axis_x=True use_mirror_vertex_groups=True
+  [1] Armature  type=ARMATURE
+      object=Athlete23553_Armature use_vertex_groups=True
+  [2] SUBSURF_Shoes  type=SUBSURF
+      levels=1 render_levels=1
+OBJECT Athlete23553_Shorts  modifiers(stack):
+  [0] Armature  type=ARMATURE
+      object=Athlete23553_Armature use_vertex_groups=True
+  [1] SUBSURF_Shorts  type=SUBSURF
+      levels=1 render_levels=1

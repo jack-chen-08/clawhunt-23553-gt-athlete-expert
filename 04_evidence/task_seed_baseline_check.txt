@@ -1,0 +1,6 @@
+--- task1 baseline:
+AssertionError: A1 两条腿各 1 个 IK，实际 0
+--- task2 baseline:
+AssertionError: B1 缺 Random Value 节点
+--- task3 baseline:
+AssertionError: C1 缺节点: {'ShaderNodeTexCoord', 'ShaderNodeValToRGB', 'ShaderNodeTexNoise', 'ShaderNodeBump'}

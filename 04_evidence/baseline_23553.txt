@@ -1,0 +1,6 @@
+GNTAIL parent None constraints 0 anim None
+ARM constraints 0 IK bones []
+ACTIONS ['RunCycle_23553']
+SHORTS nodes ['ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial']
+SHOES vgroups ['foot.L', 'foot.R', 'toe.L', 'toe.R', 'shin.L', 'shin.R']
+PARENTS [('Athlete23553_Armature', None, None), ('Athlete23553_Body', None, None), ('Athlete23553_Camera', None, None), ('Athlete23553_CamTarget', None, None), ('Athlete23553_Eyes', None, None), ('Athlete23553_GNTail', None, None), ('Athlete23553_Hair', None, None), ('Athlete23553_Head', None, None), ('Athlete23553_Jersey', None, None), ('Athlete23553_Light_Fill', None, None), ('Athlete23553_Light_Key', None, None), ('Athlete23553_Light_Rim', None, None), ('Athlete23553_NumberBib', None, None), ('Athlete23553_Shoes', None, None), ('Athlete23553_Shorts', None, None), ('Athlete23553_Stage', None, None)]
