@@ -1,7 +1,54 @@
-# PROVENANCE — 23553 工程来源、许可与 AI 辅助披露
+# PROVENANCE — 23553 工程来源、许可与 AI 辅助披露（**v3 现行口径**）
 
-**对应工程**：`23553_athlete_expert.blend`（pid 23553，平台原题 `[客户代发] GT 人物/人形角色·运动员角色·专家·#14540`）
-**日期**：2026-12-29 · **建者**：本机 no1（程野）· **交付对象**：梁文倩（主控）/ 客户代发方
+**对应工程**：`pkg/01_blend/23553_athlete_expert.blend` = **v3**（27,647,591 B，sha256 `562d8f6ef1e5476080873292dd07946103be652da18819588bad89e5f7bb5749`）
+**pid 23553**，平台原题 `[客户代发] GT 人物/人形角色·运动员角色·专家·#14540`
+**日期**：v3 = 2026-12-30（v1 = 2026-12-29）· **建者**：本机 no1（程野）· **交付对象**：梁文倩（主控）/ 客户代发方
+
+> **版本口径**：本文件**第一～四节为 v1（程序化木偶件）的原始记录，保留不改**，仅作历史留档（v1 件已挪至
+> `01_blend/legacy/23553_athlete_expert_v1.blend` 与 `02_renders/legacy_v1/`）。
+> **现行交付件是 v3**，其来源与许可见下面「零」节；v3 的 AI 生成贴图披露见「五」节。
+
+---
+
+## 零、v3（2026-12-30）来源与许可 —— 现行交付口径
+
+| 内容 | 来源 | 许可 | 证据 |
+|---|---|---|---|
+| 写实人体基模 + 53 骨骨架 + 眼/眉/睫/牙/发（ponytail01）/运动套装（female_sportsuit01）/鞋（shoes06）网格、UV、权重 | **MakeHuman 社区资产**，经 **MPFB2（MakeHuman Plugin For Blender）** 在 Blender 5.0 内生成并装配（脚本 `seed_build.py`） | **CC0 1.0 Universal**（MakeHuman / MPFB 资产与插件整体 CC0） | `03_docs/SOURCES.md` §1–§4、`03_docs/MATERIALS.md` |
+| 服装 / 鞋的 法线 + 粗糙度 贴图 `Fabric070_1K-JPG_*`、`Rubber004_1K-JPG_*` | **ambientCG** 1K-JPG 套件（CC0 素材站） | **CC0 1.0** | `SOURCES.md` §5、`stats_23553.txt` IMAGES 表 |
+| 3 张 AI 生成贴图 `skin_tone.jpg` / `iris.jpg` / `hair_alpha.png` + 派生 `ai_eye_atlas.png` | **火山方舟 ARK 生图模型 `doubao-seedream-5-0-flash-260915`**，我方提示词现生成（`scripts/gen_ai_assets.py`） | **AI 生成，无第三方许可，我方自有（不是 CC0）** | 见本节「五」与 `SOURCES.md` §7 |
+| 动作 `Human.rigAction`（32 帧跑循环，69 fcurve） | **我方自写** `seed_anim.py`（相位公式 + `keyframe_insert`），非第三方动捕 | CC0（我方放弃主张） | `stats_23553.txt` 第 16–17 行 |
+| 17 个材质节点树（皮肤 SSS、三层眼、双层发丝、服装、鞋、号码布…） | MakeHuman 默认 PBR 材质节点树 + **我方脚本整改**（`fix_ab2_tex.py` / `fix_ab2_eye.py` / `fix_ab2_tune.py` / `apply_tex_detail.py`） | CC0（我方整改部分） | `MATERIALS.md` 逐材质说明 |
+| 号码布图 `bib_23553.png`（640×560） | **我方自写** `mkbib.py` 用 Pillow 现绘；数字「23553」用 Windows 自带 **Arial Bold**（`C:\Windows\Fonts\arialbd.ttf`）栅格化 | 位图为 CC0（我方自有）；**未分发字体文件本身**，仅为字形位图，不构成字体再分发 | `mkbib.py`、`stats_23553.txt` IMAGES 表 |
+| 渲染 7 张 + 32 帧 mp4 | 我方 `render_ab.py`（六机位 + 头部特写）+ `render_v3_anim.py`（帧 1–32）+ 本机 ffmpeg（libx264）；相机与三灯由脚本现加，不写回 .blend | CC0 | `02_renders/`、`04_evidence/sha256_23553.txt` |
+
+**外部依赖核查（v3）**：`IMAGES 18 file (packed=18 unpacked=0)`、`LIBRARIES 0 []` —— 18/18 packed，
+工程零外部路径依赖（`04_evidence/stats_23553.txt` 第 38 / 57 行）。
+**无 Audio / 无 HDRI / 无第三方动捕 / 无外部模型文件（.obj/.fbx/.glb）导入**。
+
+## 五、AI 生成贴图披露（v3 · 如实登记，**非 CC0**）
+
+| # | 文件（工程内名） | 尺寸/通道 | 生成日期 | 模型 | 许可 |
+|---|---|---|---|---|---|
+| 5.1 | `skin_tone.jpg` → 工程内 `ai_skin_tone.jpg` | 1024×1024 RGB | 2026-12-30 | `doubao-seedream-5-0-flash-260915` | **AI 生成，无第三方许可，我方自有** |
+| 5.2 | `iris.jpg` → 合成进 `ai_eye_atlas.png` | 1024×1024 RGB | 2026-12-30 | 同上 | **AI 生成，无第三方许可，我方自有** |
+| 5.3 | `hair_alpha.png` → 工程内 `ai_hair_alpha.png` | 1024×1024 灰度（alpha/height，Non-Color 载入） | 2026-12-30 | 同上 | **AI 生成，无第三方许可，我方自有** |
+| 5.4 | `ai_eye_atlas.png`（**派生**：5.2 虹膜贴入 MakeHuman CC0 巩膜图集 `brown_eye.png` 的 UV 位） | 1024×1024 RGB | 2026-12-30 | — | **混合：巩膜底 MakeHuman CC0 + 虹膜 AI 生成（我方自有）** |
+
+- 生成方式：`POST {ARK_BASE_URL}/images/generations`，`model=doubao-seedream-5-0-flash-260915`，
+  `size=1024x1024`，`response_format=b64_json`，`n=1`，**`watermark=false`**；Bearer 凭据只从本机 `~/.hermes/.env`
+  读取，不写入任何产物或日志。落盘图经像素扫描 + 目视双查**无平台水印、无文字、无 logo**。
+- **三张图不含任何第三方素材成分**（不来自 MakeHuman / ambientCG / 任何素材库）；提示词原文、原始出图 sha256、
+  我方后处理脚本（`post_skin.py` / `post_ai_assets.py` / `compose_eye_atlas.py`）与交付件 sha256 全部照录在
+  `03_docs/SOURCES.md` §7。
+- **不得写成 CC0**：这 3 张（及其派生 `ai_eye_atlas.png` 的虹膜部分）**不是 CC0**，许可口径为「AI 生成，无第三方许可，我方自有」；
+  我方对出图主张自有可用权，客户可按本包许可（`05_license/来源与授权.md`）随工程使用。
+- 其余 14 张贴图与全部网格/骨架/资产为 **CC0**（MakeHuman/MPFB、ambientCG），照上表登记。
+
+---
+
+## 以下第一～四节 = v1（2026-12-29，程序化木偶件）原始记录（历史留档）
+
 
 ## 一、来源：100% 自制（程序化生成）
 

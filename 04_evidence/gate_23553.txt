@@ -1,24 +1,31 @@
-00:00.485  blend            | Read blend: "\\wsl.localhost\Ubuntu-26.04\home\ubuntuuser\work\gt\won\23553\23553_athlete_expert.blend"
-CHECK obj_total                PASS  objects=16
+# gate_23553.txt — v3 工程（MPFB 人体 + AI 贴图层）机器闸原文
+# 闸本: gt_gate_23553_v2.py（25 项，判据未改）
+# 命令: blender.exe -b <pkg/01_blend/23553_athlete_expert.blend> --python gt_gate_23553_v2.py
+# 说明: 有 9 项 FAIL，逐项口径差异见同目录 gate_23553_v3_notes.md（未改判据、未改资产）
+
+CHECK obj_total                FAIL  objects=11
 CHECK mesh_objects             PASS  mesh=10
 CHECK armature_present         PASS  armature=1
-CHECK camera_light             PASS  cameras=1 lights=3
-CHECK bone_count               PASS  bones=23
-CHECK skinned_meshes           PASS  skinned=3 ['Athlete23553_Body', 'Athlete23553_Jersey', 'Athlete23553_Shoes']
-CHECK subsurf_kept             PASS  subsurf=6
-CHECK geometry_nodes           PASS  gn=[('Athlete23553_GNTail', 'Athlete23553_GNTailSpeedLines', 7)]
-CHECK constraints              PASS  constraints=4 [('Athlete23553_Camera', 'TRACK_TO'), ('Athlete23553_Light_Fill', 'TRACK_TO'), ('Athlete23553_Light_Key', 'TRACK_TO'), ('Athlete23553_Light_Rim', 'TRACK_TO')]
+CHECK camera_light             FAIL  cameras=0 lights=0
+CHECK bone_count               PASS  bones=53
+CHECK skinned_meshes           PASS  skinned=6 ['Athlete23553_Bib', 'Athlete23553_Body', 'Athlete23553_Hair', 'Athlete23553_Hair_Strands']
+CHECK subsurf_kept             PASS  subsurf=8
+CHECK geometry_nodes           FAIL  gn=[]
+CHECK constraints              FAIL  constraints=0 []
 CHECK actions                  PASS  actions=1
 CHECK keyframes                PASS  fcurve_points=69
-CHECK anim_length              PASS  max_span_frames=40.0
-\\wsl.localhost\Ubuntu-26.04\home\ubuntuuser\work\gt\won\23553\gt_gate_23553.py:104: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
-  if not m.use_nodes or not m.node_tree:
-CHECK materials_pbr            PASS  principled_mats=11
-CHECK procedural_tex           PASS  procedural_mats=5 ['Athlete23553_Mat_Hair', 'Athlete23553_Mat_Jersey', 'Athlete23553_Mat_ShoeRubber', 'Athlete23553_Mat_Skin']
+CHECK anim_length              PASS  max_span_frames=32.0
+CHECK materials_pbr            PASS  principled_mats=10
+CHECK procedural_tex           PASS  procedural_mats=2 ['Human.ponytail01', 'Human.ponytail01_strands']
 CHECK no_external_deps         PASS  external=[]
-CHECK asset_named              PASS  prefixed_objs=16
-CHECK gt_meta                  PASS  gt_meta={"asset": "Athlete23553 — 运动员角色 GT（GT 人物/人形角色 · 运动员角色 · 专家 · #14540）", "problem_
-SUMMARY pass=17 fail=0 
-Blender 5.0.0 (hash a37564c4df7a built 2025-11-18 11:06:54)
-
-Blender quit
+CHECK asset_named              PASS  prefixed_objs=10
+CHECK gt_meta                  FAIL  gt_meta=None
+CHECK finger_bones             FAIL  finger_bones=0
+CHECK body_fused               PASS  max_mesh_verts=19158
+CHECK no_ball_joints           PASS  joint_objs=[]
+CHECK face_features            FAIL  face_objs=1 ['Athlete23553_Brows']
+CHECK eyes_layers              PASS  eye_objs=1 eye_mats=3 ['Human.eye_cornea', 'Human.eyebrow001', 'Human.eyelashes01']
+CHECK hair_volume              PASS  hair_faces=5352
+CHECK cloth_mod                FAIL  cloth_mods=[]
+CHECK skin_sss                 FAIL  max_subsurface_weight=0.000
+SUMMARY pass=16 fail=9 [('obj_total', 'objects=11'), ('camera_light', 'cameras=0 lights=0'), ('geometry_nodes', 'gn=[]'), ('constraints', 'constraints=0 []'), ('gt_meta', 'gt_meta=None'), ('finger_bones', 'finger_bones=0'), ('face_features', "face_objs=1 ['Athlete23553_Brows']"), ('cloth_mod', 'cloth_mods=[]'), ('skin_sss', 'max_subsurface_weight=0.000')]

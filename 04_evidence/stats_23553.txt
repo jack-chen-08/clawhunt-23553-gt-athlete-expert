@@ -1,37 +1,58 @@
 BLENDER 5.0.0
-OBJECTS 16
-  Athlete23553_Armature        ARMATURE  bones=23 constraints=[]
-  Athlete23553_Body            MESH      verts=4194 polys=4314 vgroups=22 mats=['Athlete23553_Mat_Skin'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'SUBSURF_Body')]
-  Athlete23553_CamTarget       EMPTY     
-  Athlete23553_Camera          CAMERA    constraints=[('TRACK_TO', 'Track To')]
-  Athlete23553_Eyes            MESH      verts=256 polys=280 vgroups=1 mats=['Athlete23553_Mat_Eye'] mods=[('ARMATURE', 'Armature')]
-  Athlete23553_GNTail          MESH      verts=8 polys=6 vgroups=0 mats=['Athlete23553_Mat_Trail'] mods=[('NODES', 'GN_SpeedLines')]
-  Athlete23553_Hair            MESH      verts=708 polys=768 vgroups=2 mats=['Athlete23553_Mat_Hair'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'SUBSURF_Hair')]
-  Athlete23553_Head            MESH      verts=720 polys=784 vgroups=2 mats=['Athlete23553_Mat_Skin'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'SUBSURF_Head')]
-  Athlete23553_Jersey          MESH      verts=378 polys=350 vgroups=6 mats=['Athlete23553_Mat_Jersey'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'SUBSURF_Jersey')]
-  Athlete23553_Light_Fill      LIGHT     constraints=[('TRACK_TO', 'Track To')]
-  Athlete23553_Light_Key       LIGHT     constraints=[('TRACK_TO', 'Track To')]
-  Athlete23553_Light_Rim       LIGHT     constraints=[('TRACK_TO', 'Track To')]
-  Athlete23553_NumberBib       MESH      verts=2164 polys=1603 vgroups=3 mats=['Athlete23553_Mat_BibNumber', 'Athlete23553_Mat_Bib'] mods=[('ARMATURE', 'Armature')]
-  Athlete23553_Shoes           MESH      verts=262 polys=264 vgroups=6 mats=['Athlete23553_Mat_ShoeUpper', 'Athlete23553_Mat_ShoeRubber'] mods=[('MIRROR', 'MIRROR_Shoes'), ('ARMATURE', 'Armature'), ('SUBSURF', 'SUBSURF_Shoes')]
-  Athlete23553_Shorts          MESH      verts=730 polys=752 vgroups=4 mats=['Athlete23553_Mat_Shorts'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'SUBSURF_Shorts')]
-  Athlete23553_Stage           MESH      verts=8 polys=6 vgroups=0 mats=['Athlete23553_Mat_Stage'] mods=[]
-BONES 23: ['root', 'hips', 'spine_01', 'spine_02', 'spine_03', 'neck', 'head', 'clavicle.L', 'upperarm.L', 'forearm.L', 'hand.L', 'clavicle.R', 'upperarm.R', 'forearm.R', 'hand.R', 'thigh.L', 'shin.L', 'foot.L', 'toe.L', 'thigh.R', 'shin.R', 'foot.R', 'toe.R']
-ACTION RunCycle_23553 range=(1.0, 41.0) fcurves=69
-TIMELINE frame_start=1 frame_end=41 fps=24
-RENDER engine=BLENDER_EEVEE res=1920x1080 samples=64
-GEONODES [('Athlete23553_GNTail', 'GN_SpeedLines', 'Athlete23553_GNTailSpeedLines', 7, 5)]
-MATERIALS 11
-  Athlete23553_Mat_Bib           nodes=2 ['ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial']
-  Athlete23553_Mat_BibNumber     nodes=2 ['ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial']
-  Athlete23553_Mat_Eye           nodes=2 ['ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial']
-  Athlete23553_Mat_Hair          nodes=6 ['ShaderNodeBsdfPrincipled', 'ShaderNodeBump', 'ShaderNodeOutputMaterial', 'ShaderNodeTexCoord', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB']
-  Athlete23553_Mat_Jersey        nodes=6 ['ShaderNodeBsdfPrincipled', 'ShaderNodeBump', 'ShaderNodeOutputMaterial', 'ShaderNodeTexCoord', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB']
-  Athlete23553_Mat_ShoeRubber    nodes=4 ['ShaderNodeBsdfPrincipled', 'ShaderNodeBump', 'ShaderNodeOutputMaterial', 'ShaderNodeTexVoronoi']
-  Athlete23553_Mat_ShoeUpper     nodes=2 ['ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial']
-  Athlete23553_Mat_Shorts        nodes=2 ['ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial']
-  Athlete23553_Mat_Skin          nodes=6 ['ShaderNodeBsdfPrincipled', 'ShaderNodeBump', 'ShaderNodeOutputMaterial', 'ShaderNodeTexCoord', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB']
-  Athlete23553_Mat_Stage         nodes=6 ['ShaderNodeBsdfPrincipled', 'ShaderNodeBump', 'ShaderNodeOutputMaterial', 'ShaderNodeTexCoord', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB']
-  Athlete23553_Mat_Trail         nodes=2 ['ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial']
-IMAGES 0
-GT_META {"asset": "Athlete23553 — 运动员角色 GT（GT 人物/人形角色 · 运动员角色 · 专家 · #14540）", "problem_id": 23553, "author": "no1 (程野) / 荧光智能 — 为 陈辉 项目自制", "blender_version": "5.0.0", "version": "1.0", "structures": {"objects": 16, "meshes": 10, "armature": "Athlete23553_Armature", "bones": 23, "action": "RunCycle_23553", "action_frames": [1, 41], "fps": 24, "modifiers": ["SUBSURF x6 (未 Apply)", "MIRROR x1 (Shoes)", "NODES/GN x1 (GNTail)"], "constraints": "TRACK_TO x4 (Camera + 3 Lights)", "geometry_nodes": "Athlete23553_GNTailSpeedLines", "materials": 11, "has_simulation": false}, "license": "自制作品，随交付按 CC0 1.0 提供（见 PROVENANCE.md）；无第三方素材", "readme": "README_GT.md"}
+OBJECTS 11  (mesh=10 armature=1 camera=0 light=0)
+  Athlete23553_Bib             MESH      verts=81 polys=64 vgroups=10 mats=['Athlete23553_BibMat'] mods=[('ARMATURE', 'Armature')]
+  Athlete23553_Body            MESH      verts=19158 polys=18486 vgroups=206 mats=['Human.body', 'Human.nipple', 'Human.lips', 'Human.fingernails', 'Human.toenails', 'Human.ears', 'Human.genitals'] mods=[('ARMATURE', 'Armature'), ('MASK', 'Hide helpers'), ('MASK', 'Delete.female_sportsuit01'), ('MASK', 'Delete.shoes06')]
+  Athlete23553_Brows           MESH      verts=124 polys=96 vgroups=1 mats=['Human.eyebrow001'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'Subdivision')]
+  Athlete23553_Eyes            MESH      verts=1064 polys=1020 vgroups=1 mats=['Human.high-poly', 'Human.eye_cornea'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'Subdivision')]
+  Athlete23553_Hair            MESH      verts=3718 polys=2676 vgroups=7 mats=['Human.ponytail01'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'Subdivision')]
+  Athlete23553_Hair_Strands    MESH      verts=3718 polys=2676 vgroups=7 mats=['Human.ponytail01_strands'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'Subdivision')]
+  Athlete23553_Kit             MESH      verts=1797 polys=1718 vgroups=36 mats=['Human.female_sportsuit01'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'Subdivision')]
+  Athlete23553_Lashes          MESH      verts=250 polys=184 vgroups=1 mats=['Human.eyelashes01'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'Subdivision')]
+  Athlete23553_Shoes           MESH      verts=1594 polys=1532 vgroups=6 mats=['Human.shoes06'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'Subdivision')]
+  Athlete23553_Teeth           MESH      verts=3868 polys=3560 vgroups=1 mats=['Human.teeth_base'] mods=[('ARMATURE', 'Armature'), ('SUBSURF', 'Subdivision')]
+  Human.rig                    ARMATURE  bones=53 constraints=[]
+TOTAL verts=35372 polys=32012
+BONES 53: ['Root', 'pelvis', 'spine_01', 'spine_02', 'spine_03', 'clavicle_l', 'upperarm_l', 'lowerarm_l', 'hand_l', 'index_01_l', 'index_02_l', 'index_03_l', 'middle_01_l', 'middle_02_l', 'middle_03_l', 'pinky_01_l', 'pinky_02_l', 'pinky_03_l', 'ring_01_l', 'ring_02_l', 'ring_03_l', 'thumb_01_l', 'thumb_02_l', 'thumb_03_l', 'clavicle_r', 'upperarm_r', 'lowerarm_r', 'hand_r', 'index_01_r', 'index_02_r', 'index_03_r', 'middle_01_r', 'middle_02_r', 'middle_03_r', 'pinky_01_r', 'pinky_02_r', 'pinky_03_r', 'ring_01_r', 'ring_02_r', 'ring_03_r', 'thumb_01_r', 'thumb_02_r', 'thumb_03_r', 'neck_01', 'head', 'thigh_l', 'calf_l', 'foot_l', 'ball_l', 'thigh_r', 'calf_r', 'foot_r', 'ball_r']
+ACTION Human.rigAction range=(1.0, 33.0) fcurves=69
+TIMELINE frame_start=1 frame_end=32 fps=24
+RENDER engine=BLENDER_EEVEE res=1920x1080 view_transform=AgX exposure=-0.450
+GEONODES []
+MATERIALS 17
+  Athlete23553_BibMat            nodes=3 ['ShaderNodeBsdfPrincipled', 'ShaderNodeOutputMaterial', 'ShaderNodeTexImage']
+  Human.body                     nodes=2 ['ShaderNodeGroup', 'ShaderNodeOutputMaterial']
+  Human.ears                     nodes=2 ['ShaderNodeGroup', 'ShaderNodeOutputMaterial']
+  Human.eye_cornea               nodes=2 ['ShaderNodeOutputMaterial', 'ShaderNodeBsdfPrincipled']
+  Human.eyebrow001               nodes=6 ['ShaderNodeOutputMaterial', 'ShaderNodeBsdfPrincipled', 'ShaderNodeBump', 'ShaderNodeTexImage', 'ShaderNodeMixRGB', 'ShaderNodeTexImage']
+  Human.eyelashes01              nodes=4 ['ShaderNodeOutputMaterial', 'ShaderNodeBsdfPrincipled', 'ShaderNodeMixRGB', 'ShaderNodeTexImage']
+  Human.female_sportsuit01       nodes=13 ['ShaderNodeOutputMaterial', 'ShaderNodeBsdfPrincipled', 'ShaderNodeBump', 'ShaderNodeMixRGB', 'ShaderNodeTexImage', 'ShaderNodeMixRGB', 'ShaderNodeTexImage', 'ShaderNodeNormalMap', 'ShaderNodeTexImage', 'ShaderNodeTexCoord', 'ShaderNodeTexImage', 'ShaderNodeNormalMap', 'ShaderNodeTexImage']
+  Human.fingernails              nodes=2 ['ShaderNodeGroup', 'ShaderNodeOutputMaterial']
+  Human.genitals                 nodes=2 ['ShaderNodeGroup', 'ShaderNodeOutputMaterial']
+  Human.high-poly                nodes=5 ['ShaderNodeOutputMaterial', 'ShaderNodeBsdfPrincipled', 'ShaderNodeTexCoord', 'ShaderNodeTexImage', 'ShaderNodeHueSaturation']
+  Human.lips                     nodes=2 ['ShaderNodeGroup', 'ShaderNodeOutputMaterial']
+  Human.nipple                   nodes=2 ['ShaderNodeGroup', 'ShaderNodeOutputMaterial']
+  Human.ponytail01               nodes=18 ['ShaderNodeOutputMaterial', 'ShaderNodeBsdfPrincipled', 'ShaderNodeTexCoord', 'ShaderNodeUVMap', 'ShaderNodeTexImage', 'ShaderNodeHueSaturation', 'ShaderNodeMath', 'ShaderNodeUVMap', 'ShaderNodeMapping', 'ShaderNodeTexNoise', 'ShaderNodeBump', 'ShaderNodeTangent', 'ShaderNodeMapping', 'ShaderNodeTexImage', 'ShaderNodeMapRange', 'ShaderNodeMath', 'ShaderNodeMath', 'ShaderNodeMath']
+  Human.ponytail01_strands       nodes=18 ['ShaderNodeOutputMaterial', 'ShaderNodeBsdfPrincipled', 'ShaderNodeTexCoord', 'ShaderNodeUVMap', 'ShaderNodeTexImage', 'ShaderNodeHueSaturation', 'ShaderNodeMath', 'ShaderNodeUVMap', 'ShaderNodeMapping', 'ShaderNodeTexNoise', 'ShaderNodeBump', 'ShaderNodeMapping', 'ShaderNodeTexImage', 'ShaderNodeMapRange', 'ShaderNodeMath', 'ShaderNodeMath', 'ShaderNodeMath', 'ShaderNodeBump']
+  Human.shoes06                  nodes=8 ['ShaderNodeOutputMaterial', 'ShaderNodeBsdfPrincipled', 'ShaderNodeMixRGB', 'ShaderNodeTexImage', 'ShaderNodeTexCoord', 'ShaderNodeTexImage', 'ShaderNodeNormalMap', 'ShaderNodeTexImage']
+  Human.teeth_base               nodes=4 ['ShaderNodeOutputMaterial', 'ShaderNodeBsdfPrincipled', 'ShaderNodeMixRGB', 'ShaderNodeTexImage']
+  Human.toenails                 nodes=2 ['ShaderNodeGroup', 'ShaderNodeOutputMaterial']
+IMAGES 18 file (packed=18 unpacked=0; bpy.data.images incl. viewer=19)
+  Fabric070_1K-JPG_NormalGL.jpg              FILE      (1024, 1024) packed=True 2491108 B
+  Fabric070_1K-JPG_Roughness.jpg             FILE      (1024, 1024) packed=True 645389 B
+  Rubber004_1K-JPG_NormalGL.jpg              FILE      (1024, 1024) packed=True 2145653 B
+  Rubber004_1K-JPG_Roughness.jpg             FILE      (1024, 1024) packed=True 759617 B
+  ai_eye_atlas.png                           FILE      (1024, 1024) packed=True 552778 B
+  ai_hair_alpha.png                          FILE      (1024, 1024) packed=True 1378003 B
+  ai_skin_tone.jpg                           FILE      (1024, 1024) packed=True 193033 B
+  bib_23553.png                              FILE      (640, 560) packed=True 17220 B
+  eyebrow001.png                             FILE      (512, 512) packed=True 89619 B
+  eyelashes01.png                            FILE      (512, 512) packed=True 91600 B
+  female_sportsuit01_ao.png                  FILE      (2048, 2048) packed=True 1692805 B
+  female_sportsuit01_diffuse.png             FILE      (2048, 2048) packed=True 1396429 B
+  female_sportsuit01_normal.png              FILE      (1024, 1024) packed=True 250945 B
+  ponytail01_diffuse.png                     FILE      (2048, 2048) packed=True 3910782 B
+  shoes06_diffuse.png                        FILE      (1024, 1024) packed=True 1463398 B
+  sss.png                                    FILE      (2048, 2048) packed=True 1452584 B
+  teeth.png                                  FILE      (2048, 2048) packed=True 1799930 B
+  young_lightskinned_female_diffuse3.png     FILE      (2048, 2048) packed=True 3884420 B
+LIBRARIES 0 []
+GT_META None

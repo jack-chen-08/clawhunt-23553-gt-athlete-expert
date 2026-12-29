@@ -6,6 +6,15 @@
 - 21:26–21:47 产出 23553_athlete_expert.blend（492,190 B）、5 张静帧、40 帧跑循环 mp4（h264 640×480）。
 - 21:50 主控独立重跑闸（非 worker 自报）：SUMMARY pass=17 fail=0。
 - 复核：grep Gale/疾风 → 0 命中；ffprobe mp4 h264 640×480 40 帧。
+- **2026-12-30 04:1x–05:0x（v3 刷包 · A+B 材质整改 + AI 贴图层）**：v1 程序化件（492,190 B / 9,127 面 / 0 贴图）两轮升级为 v3
+  `23553_athlete_expert.blend`（**27,647,591 B**，sha256 `562d8f6e…5749`）——MPFB 写实人体 + 53 骨 + 17 材质 + **18 贴图 18/18 packed**
+  （14 张 MakeHuman/ambientCG CC0 + 3 张 ARK `doubao-seedream-5-0-flash-260915` AI 生成 + 1 张派生虹膜图集）。
+  统计：11 对象 / 10 网格 / **35,372 顶点 / 32,012 面** / 53 骨 / 17 材质 / 18 贴图。
+  pkg 刷包：`01_blend` 换 v3（v1 挪 `01_blend/legacy/`）、`02_renders` 换 renders_ab2 六机位 + 联系表 + eye_closeup_v3、
+  `run_cycle_23553.mp4` 用 v3 重出 32 帧（h264 640×480，v1 40 帧版挪 `legacy_v1/`）、`04_evidence` 重出 stats/sha256/gate(v2 闸 pass=16 fail=9 如实记录 + notes)。
+- 2026-12-30 v3 闸：`gt_gate_23553_v2.py`（25 项）**pass=16 fail=9**；9 项逐条取证见 `04_evidence/gate_23553_v3_notes.md`
+  （5 项真缺口：无相机/灯、无 GN、无约束、无 gt_meta、对象数 11<14；3 项 v1 闸口径误判：手指骨 30 根按 `finger` 名匹配不到、
+  五官在网格内不另起对象、SSS 在节点组内被驱动；1 项结构差异：衣物用 MASK 裁剪而非 Solidify）。
 
 ## 复跑命令
 
