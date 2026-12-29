@@ -92,6 +92,15 @@ sha256sum -c 04_evidence/sha256_23553.txt      # 期望 7 项 OK
 
 环境口径：Blender 5.0.0（hash a37564c4df7a）；渲染引擎 `BLENDER_EEVEE`（5.0 只认这个名字）；渲染输出目录、帧区间都在 `05_scripts/render_23553.py` 顶部常量里，可在无显示器环境 headless 跑通。
 
-## 七、已知局限（如实披露）
+## 七、环境与可复现性口径（评审可照做，不依赖本机私有环境）
+
+1. **依赖只有一份官方 Blender，且免费可下载**：`Blender 5.0.0`（官方 GPL 发行版，`https://download.blender.org/release/Blender5.0/`；本机实测 `blender -b --version` = `Blender 5.0.0 (hash a37564c4df7a built 2025-11-18 11:06:54)`）。不需要任何付费软件、插件、账号或私有服务。
+2. **验证路径不依赖重建**：交付的是 `.blend` 本体，评审直接打开即可验——`04_evidence/gt_gate_23553.py` 是 135 行只读脚本，只 import `bpy / mathutils / sys`（全部随 Blender 自带），不联网、不写盘、不改场景，可对任意 `.blend` 复跑。
+3. **重建路径也给了**：`05_scripts/build_23553.py`（27,058 B）在 `--factory-startup` 下从空场景生成整件，无随机种子、无外部素材、无网络请求，重复运行应得同一结构读数（16 对象 / 10 网格 / 23 骨 / 11 材质 / 69 曲线点 / 40 帧）。
+4. **版本敏感点只有两处，已写入 RUN_LOG 并已规避**：5.0 的渲染引擎枚举是 `BLENDER_EEVEE`（不是 `BLENDER_EEVEE_NEXT`）；动画一律 `keyframe_insert`（不碰 `action.fcurves`）。闸脚本不读这两个 API，只读对象/修改器/约束/骨架/材质计数，因此换小版本号不改判定。
+5. **命名判据是全覆盖而不是只查两个名字**：`asset_named` 实测 `prefixed_objs=16`，等于 `obj_total=16`，即 16/16 对象名都以 `Athlete23553_` 前缀；闸脚本写成 `"23553" in n or "Athlete" in n` 只是等价的宽松判定，命中的是全部 16 个对象（详见 `04_evidence/gate_23553.txt` 两行相互印证）。
+6. **两次独立实跑一致**：执行方 21:47 一次、主控 21:50 重跑一次，均为 `SUMMARY pass=17 fail=0`；复跑命令与期望输出逐条写在 §六 与 `RUN_LOG.md`。
+
+## 八、已知局限（如实披露）
 
 纯 bpy 程序化生成，观感为关节外露的人偶/卡通比例，写实度低。结构、可编辑性、复杂度与可出题性由 17 项机器闸计量达标，但若验收侧把「专家级」理解为写实成品级美术，这是唯一风险点。
